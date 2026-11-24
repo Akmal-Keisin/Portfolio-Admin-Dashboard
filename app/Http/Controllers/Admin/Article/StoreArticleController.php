@@ -21,7 +21,10 @@ class StoreArticleController extends Controller
         // Use a transaction to ensure Article and Tags save together
         DB::transaction(function () use ($validated) {
 
+            $status = $validated['status'] ?? 'draft';
             $article = Article::create([
+                'status' => $status,
+                'published_at' => $status === 'published' ? now() : null,
                 'title' => $validated['title'],
                 'excerpt' => $this->generateExcerptFromJSON($validated['content']),
                 'content' => $validated['content'],

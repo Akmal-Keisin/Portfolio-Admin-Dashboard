@@ -57,6 +57,7 @@ const breadcrumbs = ref([
 // Form
 const form = useForm<ArticleForm>({
     title: '',
+    status: 'draft',
     content: {},
     category: 0,
     tags: [],
@@ -79,13 +80,23 @@ const handleSubmit = () => {
             <CardHeader>
                 <CardTitle>Create Article Form</CardTitle>
                 <CardDescription>
-                    Enter your category name and it's description to create new
-                    category
+                    Write an article and choose when to publish it.
                 </CardDescription>
             </CardHeader>
             <CardContent>
                 <FieldSet>
                     <FieldGroup>
+                        <Field>
+                            <FieldLabel for="article-status">Publication status</FieldLabel>
+                            <Select v-model="form.status">
+                                <SelectTrigger id="article-status"><SelectValue /></SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="draft">Draft</SelectItem>
+                                    <SelectItem value="published">Published</SelectItem>
+                                    <SelectItem value="archived">Archived</SelectItem>
+                                </SelectContent>
+                            </Select>
+                        </Field>
                         <!-- Article Name Field -->
                         <Field>
                             <FieldLabel>
@@ -198,7 +209,7 @@ const handleSubmit = () => {
                 >
                     <Loader v-if="form.processing" class="animate-spin" />
                     <CheckCircle v-else />
-                    Submit
+                    {{ form.status === 'published' ? 'Publish article' : 'Save article' }}
                 </Button>
             </CardFooter>
         </Card>

@@ -41,6 +41,44 @@ class ProjectTest extends TestCase
             ->assertStatus(200);
     }
 
+    public function test_replacement_removes_the_previous_thumbnail_after_save(): void
+    {
+        $disk = Storage::fake('public');
+        $previous = 'projects/old.jpg';
+        $disk->put($previous, 'original thumbnail');
+        $project = Project::factory()->create(['thumbnail' => $previous]);
+        $this->actingAs($this->admin, 'admin')->post(route('project.update', $project), [
+            'title' => $project->title,
+            'description' => $project->description,
+            'status' => 'completed',
+            'featured' => true,
+            'thumbnail' => UploadedFile::fake()->image('replacement.jpg'),
+        ])->assertRedirect(route('project.index'));
+
+        $disk->assertExists($project->fresh()->thumbnail);
+        $disk->assertMissing($previous);
+    }
+
+    public function test_failed_thumbnail_replacement_preserves_the_previous_file(): void
+    {
+        $disk = Storage::fake('public');
+        $previous = 'projects/old.jpg';
+        $disk->put($previous, 'original thumbnail');
+        $project = Project::factory()->create(['thumbnail' => $previous]);
+        Project::updating(fn () => throw new \RuntimeException('Forced update failure'));
+
+        $this->actingAs($this->admin, 'admin')->post(route('project.update', $project), [
+            'title' => $project->title,
+            'description' => $project->description,
+            'status' => 'completed',
+            'featured' => true,
+            'thumbnail' => UploadedFile::fake()->image('replacement.jpg'),
+        ])->assertServerError();
+
+        $this->assertSame($previous, $project->fresh()->thumbnail);
+        $this->assertSame([$previous], $disk->allFiles('projects'));
+    }
+
     /*
     public function test_admin_can_store_project()
     {

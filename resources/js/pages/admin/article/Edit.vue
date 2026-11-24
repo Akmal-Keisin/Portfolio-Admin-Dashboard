@@ -59,6 +59,7 @@ const breadcrumbs = ref([
 // Form
 const form = useForm<ArticleForm>({
     title: props.article.title,
+    status: props.article.status,
     content: props.article.content,
     category: props.article.category.id,
     tags: props.article.tags.map((tag) => tag.id),
@@ -87,6 +88,17 @@ const handleSubmit = () => {
             <CardContent>
                 <FieldSet>
                     <FieldGroup>
+                        <Field>
+                            <FieldLabel for="article-status">Publication status</FieldLabel>
+                            <Select v-model="form.status">
+                                <SelectTrigger id="article-status"><SelectValue /></SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="draft">Draft</SelectItem>
+                                    <SelectItem value="published">Published</SelectItem>
+                                    <SelectItem value="archived">Archived</SelectItem>
+                                </SelectContent>
+                            </Select>
+                        </Field>
                         <!-- Article Name Field -->
                         <Field>
                             <FieldLabel>
@@ -202,7 +214,7 @@ const handleSubmit = () => {
                 >
                     <Loader v-if="form.processing" class="animate-spin" />
                     <CheckCircle v-else />
-                    Update
+                    {{ form.status === 'published' && article.status !== 'published' ? 'Publish article' : 'Save changes' }}
                 </Button>
             </CardFooter>
         </Card>

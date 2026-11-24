@@ -14,23 +14,38 @@ class UpdateProjectController extends Controller
     {
         $validated = $request->validated();
 
-        DB::transaction(function () use ($validated, $request, $project) {
-            if ($request->hasFile('thumbnail')) {
-                // Delete old thumbnail if exists
-                if ($project->thumbnail) {
-                    Storage::disk('public')->delete($project->thumbnail);
+        $replacement = null;
+        unset($validated['thumbnail']);
+        if ($request->hasFile('thumbnail')) {
+            $replacement = $request->file('thumbnail')->store('projects', 'public');
+            if ($replacement === false) {
+                throw new \RuntimeException('Could not store the project thumbnail.');
+            }
+            $validated['thumbnail'] = $replacement;
+        }
+
+        try {
+            $previous = DB::transaction(function () use ($validated, $project) {
+                $current = Project::query()->lockForUpdate()->findOrFail($project->id);
+                $previous = $current->thumbnail;
+                $current->update($validated);
+
+                if (isset($validated['tech_stacks'])) {
+                    $current->techStacks()->sync($validated['tech_stacks']);
                 }
-                $validated['thumbnail'] = $request->file('thumbnail')->store('projects', 'public');
-            } else {
-                unset($validated['thumbnail']);
-            }
 
-            $project->update($validated);
-
-            if (isset($validated['tech_stacks'])) {
-                $project->techStacks()->sync($validated['tech_stacks']);
+                return $previous;
+            });
+        } catch (\Throwable $error) {
+            if ($replacement !== null) {
+                Storage::disk('public')->delete($replacement);
             }
-        });
+            throw $error;
+        }
+
+        if ($replacement !== null && $previous) {
+            DB::afterCommit(fn () => Storage::disk('public')->delete($previous));
+        }
 
         return redirect()->route('project.index')
             ->with('success', 'Project updated successfully.');

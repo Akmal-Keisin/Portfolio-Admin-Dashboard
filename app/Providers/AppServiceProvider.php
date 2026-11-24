@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
@@ -61,8 +62,8 @@ class AppServiceProvider extends ServiceProvider
      */
     protected function configureRateLimiting(): void
     {
-        RateLimiter::for('message_submit', function () {
-            return Limit::perMinute(5)->by('api');
+        RateLimiter::for('message_submit', function (Request $request) {
+            return Limit::perMinute(5)->by($request->ip());
         });
     }
 }

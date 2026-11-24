@@ -39,7 +39,7 @@ class ViewArticleController extends Controller
     public function edit(Article $article)
     {
         // Eager load the tags relationship to be passed to the view
-        $article->load('tags');
+        $article->load('tags', 'category');
 
         $categories = new CategoryCollection(Category::all());
         $tags = new TagCollection(Tag::all());

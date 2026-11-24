@@ -140,6 +140,7 @@ function confirmDelete() {
                     <TableRow>
                         <TableHead class="w-10">No</TableHead>
                         <TableHead>Title</TableHead>
+                        <TableHead>Status</TableHead>
                         <TableHead>Author</TableHead>
                         <TableHead>Category</TableHead>
                         <TableHead>Created At</TableHead>
@@ -155,6 +156,7 @@ function confirmDelete() {
                             (articles.meta.from ?? 0) + index
                         }}</TableCell>
                         <TableCell>{{ article.title }}</TableCell>
+                        <TableCell class="capitalize">{{ article.status }}</TableCell>
                         <TableCell>{{ article.author }}</TableCell>
                         <TableCell>{{ article.category.name }}</TableCell>
                         <TableCell>{{ article.createdAt }}</TableCell>

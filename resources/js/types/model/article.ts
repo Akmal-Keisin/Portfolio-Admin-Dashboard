@@ -6,6 +6,7 @@ export type Article = {
     title: string;
     slug: string;
     excerpt: string;
+    status: 'draft' | 'published' | 'archived';
     content: object;
     author: string;
     category: Category;

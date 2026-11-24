@@ -3,6 +3,7 @@ import type { Category } from '@/types/model/category';
 import type { Tag } from '@/types/model/tag';
 
 export interface ArticleForm {
+    status: 'draft' | 'published' | 'archived';
     title: string;
     content: JSONContent;
     category: Category['id'];

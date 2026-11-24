@@ -19,7 +19,10 @@ class UpdateArticleController extends Controller
         // Use a transaction to ensure Article and Tags save together
         DB::transaction(function () use ($validated, $article) {
 
+            $status = $validated['status'] ?? $article->status;
             $article->update([
+                'status' => $status,
+                'published_at' => $status === 'published' ? ($article->published_at ?? now()) : null,
                 'title' => $validated['title'],
                 'excerpt' => $this->generateExcerptFromJSON($validated['content']),
                 'content' => $validated['content'],
