@@ -2,7 +2,7 @@
 import StarterKit from '@tiptap/starter-kit';
 import type { JSONContent } from '@tiptap/vue-3';
 import { useEditor, EditorContent } from '@tiptap/vue-3';
-import { cn } from '@/lib/utils'; // Assuming this resolves your tailwind-merge/clsx
+import { cn } from '@/lib/utils';
 
 const emit = defineEmits(['update:content']);
 const props = defineProps<{
@@ -11,16 +11,16 @@ const props = defineProps<{
 
 const editor = useEditor({
     extensions: [StarterKit],
-    injectCSS: false, // Excellent: removes default TipTap bloat
+    injectCSS: false,
     editorProps: {
         attributes: {
             class: cn([
                 // Core Typography & Layout
-                'prose min-h-[200px] w-full max-w-none dark:prose-invert',
+                'prose min-h-[200px] w-full max-w-none wrap-anywhere text-foreground dark:prose-invert prose-headings:font-display prose-headings:text-brand prose-a:text-primary prose-strong:text-foreground',
 
                 // Base Shadcn Form Input Styles
-                'rounded-md border border-input bg-transparent p-4 text-base shadow-xs transition-[color,box-shadow] md:text-sm',
-                'selection:bg-primary placeholder:text-muted-foreground dark:bg-input/30',
+                'rounded-md border border-input bg-card p-4 text-base transition-[color,box-shadow]',
+                'selection:bg-primary placeholder:text-muted-foreground',
 
                 // States (Focus, Disabled, Invalid)
                 'outline-none focus:outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50',
@@ -35,16 +35,7 @@ const editor = useEditor({
     onUpdate: (props) => {
         emit('update:content', props.editor.getJSON());
     },
-    content: props.content
-        ? props.content
-        : `
-    <h2>Hi there,</h2>
-    <p>this is a basic <em>basic</em> example of <strong>Tiptap</strong>. Sure, there are all kind of basic text styles you’d probably expect from a text editor. But wait until you see the lists:</p>
-    <ul>
-      <li>That’s a bullet list with one …</li>
-      <li>… or two list items.</li>
-    </ul>
-    `,
+    content: props.content ?? '',
 });
 </script>
 

@@ -1,15 +1,16 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
 import {
-    File,
+    FileText,
+    FolderOpen,
     LayoutGrid,
     Layers,
-    Milestone,
+    Library,
     Tag,
     Mail,
 } from 'lucide-vue-next';
 import { AppLogo } from '@/components/layout';
-import { NavFooter, NavMain, NavUser } from '@/components/nav';
+import { NavMain, NavUser } from '@/components/nav';
 import {
     Sidebar,
     SidebarContent,
@@ -28,80 +29,44 @@ import tag from '@/routes/tag';
 import techStack from '@/routes/tech-stack';
 import type { NavItem } from '@/types';
 
-const mainNavItems: NavItem[] = [
-    {
-        title: 'Dashboard',
-        href: dashboard(),
-        icon: LayoutGrid,
-    },
-    {
-        title: 'Messages',
-        href: messages.index().url,
-        icon: Mail,
-    },
-    {
-        title: 'Category',
-        href: category.index(),
-        icon: Milestone,
-    },
-    {
-        title: 'Tag',
-        href: tag.index(),
-        icon: Tag,
-    },
-    {
-        title: 'Tech Stack',
-        href: techStack.index().url,
-        icon: Layers,
-    },
-    {
-        title: 'Article',
-        href: article.index(),
-        icon: File,
-    },
-    {
-        title: 'Project',
-        href: project.index(),
-        icon: File,
-    },
+const workspace: NavItem[] = [
+    { title: 'Dashboard', href: dashboard(), icon: LayoutGrid },
+    { title: 'Messages', href: messages.index(), icon: Mail },
 ];
-
-const footerNavItems: NavItem[] = [
-    // {
-    //     title: 'Repository',
-    //     href: 'https://github.com/laravel/vue-starter-kit',
-    //     icon: FolderGit2,
-    // },
-    // {
-    //     title: 'Documentation',
-    //     href: 'https://laravel.com/docs/starter-kits#vue',
-    //     icon: BookOpen,
-    // },
+const publishing: NavItem[] = [
+    { title: 'Article', href: article.index(), icon: FileText },
+    { title: 'Project', href: project.index(), icon: FolderOpen },
+];
+const library: NavItem[] = [
+    { title: 'Category', href: category.index(), icon: Library },
+    { title: 'Tag', href: tag.index(), icon: Tag },
+    { title: 'Tech Stack', href: techStack.index(), icon: Layers },
 ];
 </script>
 
 <template>
-    <Sidebar collapsible="icon" variant="inset">
-        <SidebarHeader>
+    <Sidebar collapsible="icon">
+        <SidebarHeader class="h-18 justify-center border-b">
             <SidebarMenu>
                 <SidebarMenuItem>
                     <SidebarMenuButton size="lg" as-child>
-                        <Link :href="dashboard()">
+                        <Link
+                            :href="dashboard()"
+                            aria-label="Akmal Keisin dashboard"
+                        >
                             <AppLogo />
                         </Link>
                     </SidebarMenuButton>
                 </SidebarMenuItem>
             </SidebarMenu>
         </SidebarHeader>
-
-        <SidebarContent>
-            <NavMain :items="mainNavItems" />
+        <SidebarContent class="gap-5 py-5">
+            <NavMain label="Workspace" :items="workspace" />
+            <NavMain label="Publishing" :items="publishing" />
+            <NavMain label="Library" :items="library" />
         </SidebarContent>
-
-        <SidebarFooter>
-            <NavFooter :items="footerNavItems" />
+        <SidebarFooter class="border-t py-4">
             <NavUser />
         </SidebarFooter>
     </Sidebar>
-    <slot />
 </template>

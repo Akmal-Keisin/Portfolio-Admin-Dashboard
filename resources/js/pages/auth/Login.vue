@@ -9,13 +9,6 @@ import { Spinner } from '@/components/ui/spinner';
 import AuthLayout from '@/layouts/AuthLayout.vue';
 import { postLogin } from '@/routes';
 
-defineOptions({
-    layout: {
-        title: 'Log in to your account',
-        description: 'Enter your username and password below to log in',
-    },
-});
-
 defineProps<{
     status?: string;
 }>();
@@ -24,10 +17,13 @@ defineProps<{
 <template>
     <Head title="Log in" />
 
-    <AuthLayout>
+    <AuthLayout
+        title="Log in"
+        description="Manage your portfolio, articles and inbox."
+    >
         <div
             v-if="status"
-            class="mb-4 text-center text-sm font-medium text-green-600"
+            class="mb-4 text-center text-sm font-medium text-brand"
         >
             {{ status }}
         </div>
@@ -43,13 +39,13 @@ defineProps<{
                     <Label for="username">Username</Label>
                     <Input
                         id="username"
-                        type="username"
+                        type="text"
                         name="username"
                         required
                         autofocus
                         :tabindex="1"
                         autocomplete="username"
-                        placeholder="username1123"
+                        placeholder="Username"
                     />
                     <InputError :message="errors.username" />
                 </div>
@@ -78,7 +74,8 @@ defineProps<{
 
                 <Button
                     type="submit"
-                    class="mt-4 w-full"
+                    class="w-full"
+                    size="lg"
                     :tabindex="4"
                     :disabled="processing"
                     data-test="login-button"

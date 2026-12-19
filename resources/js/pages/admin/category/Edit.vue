@@ -64,7 +64,7 @@ onMounted(() => {
     <AppLayout :breadcrumbs="breadcrumbs">
         <Card>
             <CardHeader>
-                <CardTitle>Edit Category Form</CardTitle>
+                <CardTitle>Edit Category</CardTitle>
                 <CardDescription>
                     Enter your category name and it's description to edit new
                     category

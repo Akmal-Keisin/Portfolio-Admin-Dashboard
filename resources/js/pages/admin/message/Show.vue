@@ -110,7 +110,7 @@ function toggleArchive() {
                     >
                     <AlertDialogAction
                         @click="confirmDelete"
-                        class="bg-destructive hover:bg-destructive/70"
+                        variant="destructive"
                     >
                         <Trash2Icon class="mr-2 size-4" />
                         Delete
@@ -120,7 +120,7 @@ function toggleArchive() {
         </AlertDialog>
 
         <div class="mx-auto w-full space-y-4">
-            <div class="flex items-center justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2">
                 <Button as-child variant="ghost" size="sm">
                     <Link :href="messageRoute.index()">
                         <ArrowLeft class="mr-2 size-4" />
@@ -128,7 +128,7 @@ function toggleArchive() {
                     </Link>
                 </Button>
 
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
                     <Button
                         variant="outline"
                         size="sm"
@@ -138,7 +138,7 @@ function toggleArchive() {
                             :class="[
                                 'mr-2 size-4',
                                 message.isImportant
-                                    ? 'fill-yellow-500 text-yellow-500'
+                                    ? 'fill-signal text-signal'
                                     : '',
                             ]"
                         />
@@ -232,7 +232,7 @@ function toggleArchive() {
                     <div>Last updated: {{ message.updatedAt }}</div>
                     <div
                         v-if="message.isImportant"
-                        class="flex items-center gap-1 font-medium text-yellow-600 dark:text-yellow-500"
+                        class="flex items-center gap-1 font-medium text-primary"
                     >
                         <StarIcon class="size-3 fill-current" />
                         Marked as Important

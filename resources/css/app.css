@@ -11,10 +11,36 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@font-face {
+    font-family: 'Source Serif 4';
+    src: url('../fonts/brand/source-serif-4.woff2') format('woff2');
+    font-weight: 200 900;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Source Serif 4';
+    src: url('../fonts/brand/source-serif-4-italic.woff2') format('woff2');
+    font-weight: 200 900;
+    font-style: italic;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Inter';
+    src: url('../fonts/brand/inter.woff2') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'JetBrains Mono';
+    src: url('../fonts/brand/jetbrains-mono.woff2') format('woff2');
+    font-weight: 100 800;
+    font-display: swap;
+}
+
 @theme inline {
-    --font-display: 'Fraunces', 'Iowan Old Style', ui-serif, Georgia, serif;
+    --font-display: 'Source Serif 4', Georgia, serif;
     --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
-    --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+    --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
     --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
 
     --radius-lg: var(--radius);
@@ -65,117 +91,114 @@
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-ring: var(--sidebar-ring);
 
-    /* Warm editorial content-type colors */
-    --color-edu: #ef9f27;
-    --color-edu-deep: #b26b00;
-    --color-edu-tint: #faeeda;
-    --color-exp: #1d9e75;
-    --color-exp-deep: #085041;
-    --color-exp-tint: #e1f5ee;
-    --color-folio: #857dff;
-    --color-folio-deep: #5d58ad;
-    --color-folio-tint: #eeedfe;
-    --color-article: #d85a30;
-    --color-article-deep: #712b13;
-    --color-article-tint: #faece7;
+    --color-brand: var(--brand);
+    --color-signal: var(--signal);
+}
+
+/* Original Terracotta. Keep shadcn's semantic roles for controls and overlays. */
+:root {
+    color-scheme: light;
+    --brand: #72290f;
+    --signal: #df4d16;
+    --background: #faf0e5;
+    --foreground: #29201b;
+    --card: #fffcf8;
+    --primary: #b4380f;
+    --primary-foreground: #fffcf8;
+    --muted: #f7e9dc;
+    --muted-foreground: #786458;
+    --accent: #f5e2d3;
+    --border: #e8d8c8;
+    --input: #a68b7c;
+    --destructive: #a82722;
+    --destructive-foreground: #fffcf8;
+    --radius: 0.5rem;
+
+    --card-foreground: var(--foreground);
+    --popover: var(--card);
+    --popover-foreground: var(--foreground);
+    --secondary: var(--muted);
+    --secondary-foreground: var(--brand);
+    --accent-foreground: var(--brand);
+    --ring: var(--primary);
+    --sidebar-background: var(--card);
+    --sidebar: var(--sidebar-background);
+    --sidebar-foreground: var(--foreground);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: var(--accent);
+    --sidebar-accent-foreground: var(--brand);
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--ring);
+    --chart-1: var(--brand);
+    --chart-2: var(--signal);
+    --chart-3: var(--primary);
+    --chart-4: var(--muted-foreground);
+    --chart-5: var(--input);
+}
+
+.dark {
+    color-scheme: dark;
+    --brand: #faf0e5;
+    --signal: #f47739;
+    --background: #29201b;
+    --foreground: #faf0e5;
+    --card: #352a24;
+    --primary: #f47739;
+    --primary-foreground: #29201b;
+    --muted: #44342b;
+    --muted-foreground: #c6ac98;
+    --accent: #503424;
+    --border: #503d32;
+    --input: #977d6c;
+    --destructive: #ff958c;
+    --destructive-foreground: #29201b;
 }
 
 @layer base {
     *,
-    ::after,
     ::before,
-    ::backdrop,
-    ::file-selector-button {
-        border-color: var(--color-gray-200, currentColor);
-    }
-    * {
+    ::after {
         @apply border-border outline-ring/50;
     }
     body {
-        @apply bg-background text-foreground;
-        font-family: var(--font-body);
+        @apply bg-background font-body text-foreground;
+    }
+    button:enabled {
+        cursor: pointer;
+    }
+    :focus-visible {
+        outline: 2px solid var(--ring);
+        outline-offset: 3px;
+    }
+    ::selection {
+        background: var(--brand);
+        color: var(--background);
     }
 }
 
-:root {
-    /* Warm editorial base palette */
-    --background: #fafaf8;
-    --foreground: #2c2c2a;
-    --card: #ffffff;
-    --card-foreground: #2c2c2a;
-    --popover: #ffffff;
-    --popover-foreground: #2c2c2a;
-    --primary: #085041;
-    --primary-foreground: #fafaf8;
-    --secondary: #f1efe8;
-    --secondary-foreground: #2c2c2a;
-    --muted: #f1efe8;
-    --muted-foreground: #5b5b56;
-    --accent: #1d9e75;
-    --accent-foreground: #fafaf8;
-    --destructive: #d85a30;
-    --destructive-foreground: #fafaf8;
-    --border: #e5e3dc;
-    --input: #e5e3dc;
-    --ring: #085041;
-    --chart-1: #ef9f27;
-    --chart-2: #1d9e75;
-    --chart-3: #857dff;
-    --chart-4: #d85a30;
-    --chart-5: #085041;
-    --radius: 0.5rem;
-    --sidebar-background: #f1efe8;
-    --sidebar-foreground: #2c2c2a;
-    --sidebar-primary: #085041;
-    --sidebar-primary-foreground: #fafaf8;
-    --sidebar-accent: #1d9e75;
-    --sidebar-accent-foreground: #fafaf8;
-    --sidebar-border: #e5e3dc;
-    --sidebar-ring: #085041;
-    --sidebar: #f1efe8;
-}
-
-.dark {
-    --background: #1a1a18;
-    --foreground: #f1efe8;
-    --card: #242422;
-    --card-foreground: #f1efe8;
-    --popover: #242422;
-    --popover-foreground: #f1efe8;
-    --primary: #1d9e75;
-    --primary-foreground: #1a1a18;
-    --secondary: #2c2c2a;
-    --secondary-foreground: #f1efe8;
-    --muted: #2c2c2a;
-    --muted-foreground: #a8a8a0;
-    --accent: #857dff;
-    --accent-foreground: #1a1a18;
-    --destructive: #ef9f27;
-    --destructive-foreground: #1a1a18;
-    --border: #3a3a38;
-    --input: #3a3a38;
-    --ring: #1d9e75;
-    --chart-1: #ef9f27;
-    --chart-2: #1d9e75;
-    --chart-3: #857dff;
-    --chart-4: #d85a30;
-    --chart-5: #085041;
-    --sidebar-background: #1a1a18;
-    --sidebar-foreground: #f1efe8;
-    --sidebar-primary: #1d9e75;
-    --sidebar-primary-foreground: #1a1a18;
-    --sidebar-accent: #857dff;
-    --sidebar-accent-foreground: #1a1a18;
-    --sidebar-border: #3a3a38;
-    --sidebar-ring: #1d9e75;
-    --sidebar: #1a1a18;
-}
-
-@layer base {
-    * {
-        @apply border-border outline-ring/50;
+@layer components {
+    .page-title {
+        @apply font-display text-3xl font-semibold tracking-tight text-brand sm:text-4xl;
     }
-    body {
-        @apply bg-background text-foreground;
+    [data-slot='table-head'] {
+        @apply font-mono text-xs font-medium text-muted-foreground;
+    }
+    [data-slot='table-cell'],
+    [data-slot='table-head'] {
+        @apply px-4 py-3;
+    }
+    [data-slot='table-cell'] {
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }

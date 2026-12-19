@@ -1,16 +1,11 @@
 <script setup lang="ts">
-import { AppLogoIcon } from '@/components/layout';
+import AppLogoIcon from './AppLogoIcon.vue';
 </script>
 
 <template>
-    <div
-        class="flex aspect-square size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground"
+    <AppLogoIcon class="w-12 group-data-[collapsible=icon]:w-8" />
+    <span
+        class="font-display text-xl font-semibold tracking-tight text-brand group-data-[collapsible=icon]:hidden"
+        >Akmal Keisin</span
     >
-        <AppLogoIcon class="size-5" />
-    </div>
-    <div class="ml-1 grid flex-1 text-left text-sm">
-        <span class="mb-0.5 truncate leading-tight font-semibold"
-            >Akmal Keisin</span
-        >
-    </div>
 </template>

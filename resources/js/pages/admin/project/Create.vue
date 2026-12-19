@@ -97,7 +97,7 @@ const handleSubmit = () => {
             <CardHeader>
                 <CardTitle>Create Project</CardTitle>
                 <CardDescription>
-                    Fill in the details below to showcase your amazing work.
+                    Completed projects appear on the public portfolio.
                 </CardDescription>
             </CardHeader>
             <CardContent>
@@ -160,11 +160,15 @@ const handleSubmit = () => {
                             </FieldDescription>
                         </Field>
 
-                        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                        <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
                             <!-- Thumbnail -->
                             <Field>
-                                <FieldLabel>Thumbnail</FieldLabel>
-                                <div class="flex items-center gap-4">
+                                <FieldLabel for="thumbnail"
+                                    >Thumbnail</FieldLabel
+                                >
+                                <div
+                                    class="flex flex-col gap-4 sm:flex-row sm:items-center"
+                                >
                                     <div
                                         v-if="thumbnailPreview"
                                         class="relative size-20 overflow-hidden rounded border"
@@ -187,7 +191,7 @@ const handleSubmit = () => {
                                         type="file"
                                         accept="image/*"
                                         @change="handleThumbnailChange"
-                                        class="flex-1"
+                                        class="sm:flex-1"
                                     />
                                 </div>
                                 <FieldDescription
@@ -230,7 +234,7 @@ const handleSubmit = () => {
                             </Field>
                         </div>
 
-                        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                        <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
                             <!-- Live URL -->
                             <Field>
                                 <FieldLabel>Live URL</FieldLabel>
@@ -268,12 +272,13 @@ const handleSubmit = () => {
 
                         <!-- Featured -->
                         <Field
-                            class="flex flex-row items-start space-y-0 space-x-3 rounded-md border p-4"
+                            orientation="horizontal"
+                            class="items-start gap-3 rounded-md border p-4"
                         >
                             <Checkbox
                                 id="featured"
-                                :checked="form.featured"
-                                @update:checked="
+                                :model-value="form.featured"
+                                @update:model-value="
                                     (val: boolean | 'indeterminate') =>
                                         (form.featured = val === true)
                                 "
@@ -301,10 +306,10 @@ const handleSubmit = () => {
                                 >
                                     <Checkbox
                                         :id="`stack-${stack.id}`"
-                                        :checked="
+                                        :model-value="
                                             form.tech_stacks.includes(stack.id)
                                         "
-                                        @update:checked="
+                                        @update:model-value="
                                             () => toggleTechStack(stack.id)
                                         "
                                     />
@@ -327,7 +332,7 @@ const handleSubmit = () => {
                 </FieldSet>
             </CardContent>
             <CardFooter
-                class="flex items-center justify-end gap-2 border-t p-4"
+                class="flex flex-wrap items-center justify-end gap-2 border-t p-4"
             >
                 <Button as-child variant="secondary">
                     <Link :href="projectRoute.index()"

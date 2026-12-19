@@ -78,7 +78,7 @@ const handleSubmit = () => {
     <AppLayout :breadcrumbs="breadcrumbs">
         <Card>
             <CardHeader>
-                <CardTitle>Create Article Form</CardTitle>
+                <CardTitle>Create Article</CardTitle>
                 <CardDescription>
                     Write an article and choose when to publish it.
                 </CardDescription>

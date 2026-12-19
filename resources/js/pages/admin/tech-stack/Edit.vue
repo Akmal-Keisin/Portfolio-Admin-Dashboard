@@ -63,7 +63,7 @@ onMounted(() => {
     <AppLayout :breadcrumbs="breadcrumbs">
         <Card>
             <CardHeader>
-                <CardTitle>Edit Tech Stack Form</CardTitle>
+                <CardTitle>Edit Tech Stack</CardTitle>
                 <CardDescription>
                     Enter your tech stack name and its description to edit tech
                     stack

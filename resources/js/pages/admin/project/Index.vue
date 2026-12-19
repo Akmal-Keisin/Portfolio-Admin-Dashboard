@@ -2,8 +2,6 @@
 import { Head, Link, router } from '@inertiajs/vue3';
 import {
     EllipsisVertical,
-    FilePlusIcon,
-    SearchIcon,
     SquarePen,
     Trash2Icon,
     ExternalLink,
@@ -13,6 +11,7 @@ import {
     Star,
 } from 'lucide-vue-next';
 import { ref } from 'vue';
+import ContentList from '@/components/shared/ContentList.vue';
 import {
     AlertDialog,
     AlertDialogAction,
@@ -32,14 +31,8 @@ import {
     DropdownMenuLabel,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import {
-    InputGroup,
-    InputGroupAddon,
-    InputGroupInput,
-} from '@/components/ui/input-group';
 import Table from '@/components/ui/table/Table.vue';
 import TableBody from '@/components/ui/table/TableBody.vue';
-import TableCaption from '@/components/ui/table/TableCaption.vue';
 import TableCell from '@/components/ui/table/TableCell.vue';
 import TableHead from '@/components/ui/table/TableHead.vue';
 import TableHeader from '@/components/ui/table/TableHeader.vue';
@@ -63,13 +56,6 @@ const breadcrumbs = ref([
 ]);
 
 const pendingDelete = ref<Project | null>(null);
-const searchQuery = ref<string>('');
-
-// Functions
-function handleSearch() {
-    // Do some search
-}
-
 function confirmDelete() {
     if (!pendingDelete.value) {
         return;
@@ -105,7 +91,7 @@ function confirmDelete() {
                     </AlertDialogCancel>
                     <AlertDialogAction
                         @click="confirmDelete"
-                        class="bg-destructive hover:bg-destructive/70"
+                        variant="destructive"
                     >
                         <Trash2Icon />
                         Delete
@@ -114,34 +100,12 @@ function confirmDelete() {
             </AlertDialogContent>
         </AlertDialog>
 
-        <!-- Page Action Section -->
-        <section class="mb-2 flex items-center justify-between">
-            <div>
-                <InputGroup>
-                    <InputGroupInput
-                        placeholder="Press enter to search..."
-                        v-model="searchQuery"
-                        @enter="handleSearch"
-                    />
-                    <InputGroupAddon>
-                        <SearchIcon />
-                    </InputGroupAddon>
-                </InputGroup>
-            </div>
-            <div>
-                <Button as-child>
-                    <Link :href="projectRoute.create()">
-                        Create
-                        <FilePlusIcon />
-                    </Link>
-                </Button>
-            </div>
-        </section>
-
-        <!-- Page Content Section -->
-        <section class="overflow-hidden rounded-sm border">
+        <ContentList
+            title="Projects"
+            :records="projects"
+            :create-url="projectRoute.create().url"
+        >
             <Table>
-                <TableCaption>A list of your projects.</TableCaption>
                 <TableHeader class="sticky top-0 z-10 bg-muted">
                     <TableRow>
                         <TableHead class="w-10">No</TableHead>
@@ -175,9 +139,13 @@ function confirmDelete() {
                                 No Image
                             </div>
                         </TableCell>
-                        <TableCell class="font-semibold">{{
-                            project.title
-                        }}</TableCell>
+                        <TableCell class="max-w-sm whitespace-normal"
+                            ><Link
+                                :href="projectRoute.edit(project.slug)"
+                                class="font-medium hover:text-primary"
+                                >{{ project.title }}</Link
+                            ></TableCell
+                        >
                         <TableCell>
                             <Badge
                                 :variant="
@@ -200,9 +168,9 @@ function confirmDelete() {
                         <TableCell>
                             <Star
                                 v-if="project.featured"
-                                class="size-4 fill-yellow-500 text-yellow-500"
+                                class="size-4 fill-signal text-signal"
                             />
-                            <Star v-else class="size-4 text-muted" />
+                            <Star v-else class="size-4 text-muted-foreground" />
                         </TableCell>
                         <TableCell>
                             <div class="flex space-x-2">
@@ -227,7 +195,11 @@ function confirmDelete() {
                         <TableCell>
                             <DropdownMenu>
                                 <DropdownMenuTrigger as-child>
-                                    <Button variant="secondary" size="icon">
+                                    <Button
+                                        variant="ghost"
+                                        size="icon"
+                                        aria-label="Actions"
+                                    >
                                         <EllipsisVertical />
                                     </Button>
                                 </DropdownMenuTrigger>
@@ -260,6 +232,6 @@ function confirmDelete() {
                     </TableRow>
                 </TableBody>
             </Table>
-        </section>
+        </ContentList>
     </AppLayout>
 </template>

@@ -11,6 +11,7 @@ import {
     EyeIcon,
 } from 'lucide-vue-next';
 import { ref } from 'vue';
+import ContentList from '@/components/shared/ContentList.vue';
 import {
     AlertDialog,
     AlertDialogAction,
@@ -32,7 +33,6 @@ import {
 } from '@/components/ui/dropdown-menu';
 import Table from '@/components/ui/table/Table.vue';
 import TableBody from '@/components/ui/table/TableBody.vue';
-import TableCaption from '@/components/ui/table/TableCaption.vue';
 import TableCell from '@/components/ui/table/TableCell.vue';
 import TableHead from '@/components/ui/table/TableHead.vue';
 import TableHeader from '@/components/ui/table/TableHeader.vue';
@@ -123,7 +123,7 @@ function switchStatus(status: 'inbox' | 'archived') {
                     >
                     <AlertDialogAction
                         @click="confirmDelete"
-                        class="bg-destructive hover:bg-destructive/70"
+                        variant="destructive"
                     >
                         <Trash2Icon class="mr-2 size-4" />
                         Delete
@@ -132,42 +132,26 @@ function switchStatus(status: 'inbox' | 'archived') {
             </AlertDialogContent>
         </AlertDialog>
 
-        <!-- Status Filter Tabs -->
-        <section class="mb-4">
-            <div
-                class="inline-flex gap-1 rounded-lg bg-neutral-100 p-1 dark:bg-neutral-800"
-            >
-                <button
-                    @click="switchStatus('inbox')"
-                    :class="[
-                        'flex items-center rounded-md px-4 py-2 text-sm font-medium transition-colors',
-                        filters.status === 'inbox'
-                            ? 'bg-white shadow-sm dark:bg-neutral-700 dark:text-neutral-100'
-                            : 'text-neutral-500 hover:bg-neutral-200/60 hover:text-black dark:text-neutral-400 dark:hover:bg-neutral-700/60',
-                    ]"
-                >
-                    Inbox
-                </button>
-                <button
-                    @click="switchStatus('archived')"
-                    :class="[
-                        'flex items-center rounded-md px-4 py-2 text-sm font-medium transition-colors',
-                        filters.status === 'archived'
-                            ? 'bg-white shadow-sm dark:bg-neutral-700 dark:text-neutral-100'
-                            : 'text-neutral-500 hover:bg-neutral-200/60 hover:text-black dark:text-neutral-400 dark:hover:bg-neutral-700/60',
-                    ]"
-                >
-                    Archived
-                </button>
-            </div>
-        </section>
-
-        <!-- Page Content Section -->
-        <section class="overflow-hidden rounded-sm border">
+        <ContentList title="Messages" :records="messages">
+            <template #filters>
+                <div class="inline-flex gap-1 rounded-lg bg-muted p-1">
+                    <button
+                        v-for="status in ['inbox', 'archived'] as const"
+                        :key="status"
+                        :aria-pressed="filters.status === status"
+                        class="rounded-md px-4 py-2 text-sm font-medium capitalize"
+                        :class="
+                            filters.status === status
+                                ? 'bg-card text-brand shadow-xs'
+                                : 'text-muted-foreground hover:text-foreground'
+                        "
+                        @click="switchStatus(status)"
+                    >
+                        {{ status }}
+                    </button>
+                </div>
+            </template>
             <Table>
-                <TableCaption
-                    >List of {{ filters.status }} messages.</TableCaption
-                >
                 <TableHeader class="sticky top-0 z-10 bg-muted">
                     <TableRow>
                         <TableHead class="w-10 text-center">
@@ -190,14 +174,16 @@ function switchStatus(status: 'inbox' | 'archived') {
                     >
                         <TableCell class="text-center">
                             <button
+                                :aria-pressed="message.isImportant"
+                                aria-label="Important"
                                 @click="toggleImportant(message)"
-                                class="transition-colors hover:text-yellow-500"
+                                class="transition-colors hover:text-primary"
                             >
                                 <StarIcon
                                     :class="[
                                         'mx-auto size-4',
                                         message.isImportant
-                                            ? 'fill-yellow-500 text-yellow-500'
+                                            ? 'fill-signal text-signal'
                                             : 'text-muted-foreground',
                                     ]"
                                 />
@@ -246,7 +232,11 @@ function switchStatus(status: 'inbox' | 'archived') {
                         <TableCell class="text-right">
                             <DropdownMenu>
                                 <DropdownMenuTrigger as-child>
-                                    <Button variant="ghost" size="icon">
+                                    <Button
+                                        variant="ghost"
+                                        size="icon"
+                                        aria-label="Actions"
+                                    >
                                         <EllipsisVertical class="size-4" />
                                     </Button>
                                 </DropdownMenuTrigger>
@@ -310,16 +300,8 @@ function switchStatus(status: 'inbox' | 'archived') {
                             </DropdownMenu>
                         </TableCell>
                     </TableRow>
-                    <TableRow v-if="messages.data.length === 0">
-                        <TableCell
-                            colspan="6"
-                            class="h-24 text-center text-muted-foreground"
-                        >
-                            No messages found in {{ filters.status }}.
-                        </TableCell>
-                    </TableRow>
                 </TableBody>
             </Table>
-        </section>
+        </ContentList>
     </AppLayout>
 </template>

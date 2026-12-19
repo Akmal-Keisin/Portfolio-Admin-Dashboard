@@ -57,7 +57,7 @@ const handleSubmit = () => {
     <AppLayout :breadcrumbs="breadcrumbs">
         <Card>
             <CardHeader>
-                <CardTitle>Create Tech Stack Form</CardTitle>
+                <CardTitle>Create Tech Stack</CardTitle>
                 <CardDescription>
                     Enter your tech stack name and its description to create new
                     tech stack

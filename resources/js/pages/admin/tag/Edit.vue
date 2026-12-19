@@ -64,7 +64,7 @@ onMounted(() => {
     <AppLayout :breadcrumbs="breadcrumbs">
         <Card>
             <CardHeader>
-                <CardTitle>Edit Tag Form</CardTitle>
+                <CardTitle>Edit Tag</CardTitle>
                 <CardDescription>
                     Enter your tag name and it's description to edit new tag
                 </CardDescription>

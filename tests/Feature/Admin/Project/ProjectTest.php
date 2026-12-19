@@ -8,6 +8,7 @@ use App\Models\TechStack;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
 class ProjectTest extends TestCase
@@ -160,4 +161,20 @@ class ProjectTest extends TestCase
         $this->assertDatabaseMissing('projects', ['id' => $project->id]);
     }
     */
+
+    public function test_content_search_filters_projects_and_preserves_query_when_paginating(): void
+    {
+        Project::factory()->create(['title' => 'Payroll']);
+        foreach (range(1, 11) as $number) {
+            Project::factory()->create(['title' => "Reporting tool {$number}"]);
+        }
+
+        $this->actingAs($this->admin, 'admin')
+            ->get(route('project.index', ['q' => 'report']))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('projects.meta.total', 11)
+                ->has('projects.data', 10)
+                ->where('projects.links.next', fn ($url) => str_contains($url, 'q=report'))
+            );
+    }
 }

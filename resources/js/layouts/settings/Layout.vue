@@ -31,7 +31,7 @@ const { isCurrentOrParentUrl } = useCurrentUrl();
 
 <template>
     <AppLayout>
-        <div class="px-4 py-6">
+        <div class="min-w-0">
             <Heading
                 title="Settings"
                 description="Manage your profile and account settings"

@@ -58,7 +58,7 @@ const handleSubmit = () => {
     <AppLayout :breadcrumbs="breadcrumbs">
         <Card>
             <CardHeader>
-                <CardTitle>Create Tag Form</CardTitle>
+                <CardTitle>Create Tag</CardTitle>
                 <CardDescription>
                     Enter your tag name and it's description to create new tag
                 </CardDescription>

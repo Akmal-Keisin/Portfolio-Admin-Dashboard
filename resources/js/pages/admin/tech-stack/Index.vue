@@ -1,13 +1,8 @@
 <script setup lang="ts">
 import { Head, Link, router } from '@inertiajs/vue3';
-import {
-    EllipsisVertical,
-    FilePlusIcon,
-    SearchIcon,
-    SquarePen,
-    Trash2Icon,
-} from 'lucide-vue-next';
+import { EllipsisVertical, SquarePen, Trash2Icon } from 'lucide-vue-next';
 import { ref } from 'vue';
+import ContentList from '@/components/shared/ContentList.vue';
 import {
     AlertDialog,
     AlertDialogAction,
@@ -26,14 +21,8 @@ import {
     DropdownMenuLabel,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import {
-    InputGroup,
-    InputGroupAddon,
-    InputGroupInput,
-} from '@/components/ui/input-group';
 import Table from '@/components/ui/table/Table.vue';
 import TableBody from '@/components/ui/table/TableBody.vue';
-import TableCaption from '@/components/ui/table/TableCaption.vue';
 import TableCell from '@/components/ui/table/TableCell.vue';
 import TableHead from '@/components/ui/table/TableHead.vue';
 import TableHeader from '@/components/ui/table/TableHeader.vue';
@@ -103,30 +92,12 @@ function confirmDelete() {
             </AlertDialogContent>
         </AlertDialog>
 
-        <!-- Page Action Section -->
-        <section class="mb-2 flex items-center justify-between">
-            <div>
-                <InputGroup>
-                    <InputGroupInput placeholder="Press enter to search..." />
-                    <InputGroupAddon>
-                        <SearchIcon />
-                    </InputGroupAddon>
-                </InputGroup>
-            </div>
-            <div>
-                <Button as-child>
-                    <Link :href="techStackRoute.create().url">
-                        Create
-                        <FilePlusIcon />
-                    </Link>
-                </Button>
-            </div>
-        </section>
-
-        <!-- Page Content Section -->
-        <section class="overflow-hidden rounded-sm border">
+        <ContentList
+            title="Tech stacks"
+            :records="techStacks"
+            :create-url="techStackRoute.create().url"
+        >
             <Table>
-                <TableCaption>List of my tech stacks.</TableCaption>
                 <TableHeader class="sticky top-0 z-10 bg-muted">
                     <TableRow>
                         <TableHead class="w-10">No</TableHead>
@@ -152,7 +123,11 @@ function confirmDelete() {
                         <TableCell>
                             <DropdownMenu>
                                 <DropdownMenuTrigger as-child>
-                                    <Button variant="secondary" size="icon">
+                                    <Button
+                                        variant="ghost"
+                                        size="icon"
+                                        aria-label="Actions"
+                                    >
                                         <EllipsisVertical />
                                     </Button>
                                 </DropdownMenuTrigger>
@@ -187,6 +162,6 @@ function confirmDelete() {
                     </TableRow>
                 </TableBody>
             </Table>
-        </section>
+        </ContentList>
     </AppLayout>
 </template>

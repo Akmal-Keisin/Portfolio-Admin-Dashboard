@@ -80,7 +80,7 @@ const handleSubmit = () => {
     <AppLayout :breadcrumbs="breadcrumbs">
         <Card>
             <CardHeader>
-                <CardTitle>Edit Article Form</CardTitle>
+                <CardTitle>Edit Article</CardTitle>
                 <CardDescription>
                     Use this form to update the article details.
                 </CardDescription>

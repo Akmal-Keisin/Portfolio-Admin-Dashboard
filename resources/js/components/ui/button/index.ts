@@ -11,15 +11,15 @@ export const buttonVariants = cva(
         default:
           "bg-primary text-primary-foreground hover:bg-primary/90",
         primary:
-          "bg-exp-deep text-base hover:bg-exp-deep/90 shadow-[2px_2px_0px_0px_rgba(44,44,42,1)] hover:shadow-[1px_1px_0px_0px_rgba(44,44,42,1)] hover:translate-x-[1px] hover:translate-y-[1px] active:shadow-none active:translate-x-[2px] active:translate-y-[2px] dark:shadow-[2px_2px_0px_0px_rgba(241,239,232,0.3)] dark:hover:shadow-[1px_1px_0px_0px_rgba(241,239,232,0.3)] dark:hover:shadow-[1px_1px_0px_0px_rgba(241,239,232,0.3)]",
+          "bg-primary text-primary-foreground hover:bg-primary/90",
         secondary:
-          "bg-transparent text-foreground border-2 border-foreground hover:bg-foreground hover:text-background",
+          "bg-secondary text-secondary-foreground hover:bg-accent",
         ghost:
-          "bg-transparent text-muted-foreground underline underline-offset-4 hover:text-foreground",
+          "text-muted-foreground hover:bg-accent hover:text-accent-foreground",
         destructive:
-          "bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
+          "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline:
-          "border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50",
+          "border border-input bg-card text-brand hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {

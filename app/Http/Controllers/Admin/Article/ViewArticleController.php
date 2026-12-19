@@ -9,16 +9,20 @@ use App\Http\Resources\Tag\TagCollection;
 use App\Models\Article;
 use App\Models\Category;
 use App\Models\Tag;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
 
 class ViewArticleController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+        $query = $request->string('q')->trim();
         $articles = Article::query()
+            ->when($query->isNotEmpty(), fn ($builder) => $builder->whereLike('title', "%{$query}%"))
             ->with(['author', 'category'])
             ->orderBy('created_at', 'desc')
-            ->paginate(10);
+            ->paginate(10)
+            ->withQueryString();
 
         return Inertia::render('admin/article/Index', [
             'articles' => new ArticleCollection($articles),

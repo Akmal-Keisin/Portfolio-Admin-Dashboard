@@ -58,7 +58,7 @@ const handleSubmit = () => {
     <AppLayout :breadcrumbs="breadcrumbs">
         <Card>
             <CardHeader>
-                <CardTitle>Create Category Form</CardTitle>
+                <CardTitle>Create Category</CardTitle>
                 <CardDescription>
                     Enter your category name and it's description to create new
                     category
